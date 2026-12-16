@@ -1,0 +1,24 @@
+[project]
+name = "chat-sql"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Aditya_kadam-304", email = "kadam.aaditya.16@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "langchain>=1.4.10",
+    "langchain-community>=0.4.2",
+    "langchain-groq>=1.1.3",
+    "mysql-connector-python>=26.10.0",
+    "sqlalchemy>=2.0.59",
+    "streamlit>=1.65.0",
+]
+
+[project.scripts]
+chat-sql = "chat_sql:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
