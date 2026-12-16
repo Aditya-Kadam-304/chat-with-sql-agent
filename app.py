@@ -19,6 +19,10 @@ selected_opt = st.sidebar.radio(label="Choose the DB which you want to chat with
 
 if radio_opt.index(selected_opt) == 1:
     db_uri = MYSQL
+    st.sidebar.caption(
+        "ℹ️ In the online demo, the MySQL server must be reachable over the internet. "
+        "'localhost' only works when you run the app on your own computer."
+    )
     mysql_host = st.sidebar.text_input("Provide MySQL Host")
     mysql_user = st.sidebar.text_input("MySQL User")
     mysql_password = st.sidebar.text_input("MySQL password", type="password")
@@ -53,10 +57,14 @@ def configure_db(db_uri, mysql_host=None, mysql_user=None, mysql_password=None, 
         )
 
 
-if db_uri == MYSQL:
-    db = configure_db(db_uri, mysql_host, mysql_user, mysql_password, mysql_db)
-else:
-    db = configure_db(db_uri)
+try:
+    if db_uri == MYSQL:
+        db = configure_db(db_uri, mysql_host, mysql_user, mysql_password, mysql_db)
+    else:
+        db = configure_db(db_uri)
+except Exception as e:
+    st.error(f"Could not connect to the database. Please check your connection details.\n\n{e}")
+    st.stop()
 
 ## Toolkit and agent
 toolkit = SQLDatabaseToolkit(db=db, llm=llm)
